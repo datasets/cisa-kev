@@ -1,0 +1,241 @@
+{
+  "name": "cisa-kev",
+  "title": "Known exploited vulnerabilities: every flaw CISA says attackers are using, since 2021",
+  "description": "CISA added 377 software flaws to its list of vulnerabilities known to be exploited by attackers in 2026, twice as many as in 2024. Microsoft products account for about 1 in 5 of the 1,861 entries. Every entry in the US Cybersecurity and Infrastructure Security Agency's Known Exploited Vulnerabilities catalog since it began in November 2021, with vendor, product, date added, deadline for federal agencies and known ransomware use, updated daily.",
+  "keywords": [
+    "cisa kev",
+    "known exploited vulnerabilities",
+    "cisa kev catalog csv",
+    "actively exploited vulnerabilities",
+    "cve list",
+    "ransomware vulnerabilities",
+    "zero day vulnerabilities list"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US federal government (Cybersecurity and Infrastructure Security Agency).",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cybersecurity and Infrastructure Security Agency (CISA), Known Exploited Vulnerabilities Catalog (CSV and JSON feeds)",
+      "path": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "daily",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 10,
+    "gate": {
+      "minRows": 1800,
+      "key": "cve_id",
+      "dateField": "date_added",
+      "noFutureDates": true,
+      "maxKeyLoss": 0.01,
+      "resources": {
+        "data/added-per-year.csv": {
+          "minRows": 6,
+          "key": "year",
+          "dateField": null,
+          "noFutureDates": false
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/known-exploited-vulnerabilities.csv",
+      "name": "known-exploited-vulnerabilities",
+      "title": "Every entry in CISA's Known Exploited Vulnerabilities catalog",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "cve_id"
+        ],
+        "fields": [
+          {
+            "name": "cve_id",
+            "type": "string",
+            "description": "CVE identifier."
+          },
+          {
+            "name": "vendor",
+            "type": "string",
+            "description": "Vendor or open-source project."
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "description": "Product."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "CISA's short name for the vulnerability."
+          },
+          {
+            "name": "date_added",
+            "type": "date",
+            "description": "Date CISA added the flaw to the catalog."
+          },
+          {
+            "name": "due_date",
+            "type": "date",
+            "description": "Deadline for US federal civilian agencies to fix or mitigate it under CISA's binding operational directives."
+          },
+          {
+            "name": "ransomware_use",
+            "type": "string",
+            "description": "known if CISA knows the flaw has been used in a ransomware campaign, otherwise unknown.",
+            "constraints": {
+              "enum": [
+                "known",
+                "unknown"
+              ]
+            }
+          },
+          {
+            "name": "forensic_triage",
+            "type": "string",
+            "description": "yes if CISA also requires agencies to check for compromise (forensic triage), otherwise no.",
+            "constraints": {
+              "enum": [
+                "yes",
+                "no"
+              ]
+            }
+          },
+          {
+            "name": "cwes",
+            "type": "string",
+            "description": "Weakness types (CWE ids), separated by semicolons; empty where none is given."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "CISA's short description."
+          },
+          {
+            "name": "notes",
+            "type": "string",
+            "description": "CISA's notes: links to vendor advisories, directives and the NVD entry, separated by semicolons."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/added-per-year.csv",
+      "name": "added-per-year",
+      "title": "Entries added each year, and how many are known to be used in ransomware",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year added to the catalog."
+          },
+          {
+            "name": "added",
+            "type": "integer",
+            "description": "Entries added that year.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "known_ransomware_use",
+            "type": "integer",
+            "description": "Of those, entries CISA currently marks as used in ransomware campaigns.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "added-per-year",
+      "title": "CISA added 377 actively exploited flaws to its catalog in 2026, twice as many as in 2024",
+      "description": "Entries added to the Known Exploited Vulnerabilities catalog each year. 2021 and 2022 include the backlog of older flaws loaded when the catalog began (287 on its first day, 3 November 2021). 2026 is to 18 December.",
+      "resources": [
+        "added-per-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.added)",
+            "as": "n"
+          },
+          {
+            "calculate": "toNumber(datum.year) <= 2022 ? 'Includes start-up backlog' : 'New entries'",
+            "as": "kind"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Entries added"
+          },
+          "color": {
+            "field": "kind",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Includes start-up backlog",
+                "New entries"
+              ],
+              "range": [
+                "#cbd5e1",
+                "#0f766e"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "title": "Year"
+            },
+            {
+              "field": "n",
+              "title": "Entries added",
+              "format": ","
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
