@@ -1,7 +1,7 @@
 {
   "name": "cisa-kev",
   "title": "Known exploited vulnerabilities: every flaw CISA says attackers are using, since 2021",
-  "description": "CISA added 377 software flaws to its list of vulnerabilities known to be exploited by attackers in 2026, twice as many as in 2024. Microsoft products account for about 1 in 5 of the 1,861 entries. Every entry in the US Cybersecurity and Infrastructure Security Agency's Known Exploited Vulnerabilities catalog since it began in November 2021, with vendor, product, date added, deadline for federal agencies and known ransomware use, updated daily.",
+  "description": "CISA added 377 software flaws to its list of vulnerabilities known to be exploited by attackers in 2026 (to 18 December), twice as many as in 2024. Microsoft products account for about 1 in 5 of the 1,861 entries. Every entry in the US Cybersecurity and Infrastructure Security Agency's Known Exploited Vulnerabilities catalog since it began in November 2021, with vendor, product, date added, deadline for federal agencies and known ransomware use, updated daily.",
   "keywords": [
     "cisa kev",
     "known exploited vulnerabilities",
@@ -13,9 +13,9 @@
   ],
   "licenses": [
     {
-      "name": "US-PD",
-      "title": "Public domain: a work of the US federal government (Cybersecurity and Infrastructure Security Agency).",
-      "path": "https://www.usa.gov/government-copyright"
+      "name": "CC0-1.0",
+      "title": "Creative Commons CC0 1.0 (CISA distributes the KEV database under CC0; linked third-party pages keep their own terms; no endorsement by CISA or DHS implied).",
+      "path": "https://github.com/cisagov/kev-data/blob/develop/LICENSE"
     }
   ],
   "sources": [
@@ -87,7 +87,7 @@
           {
             "name": "due_date",
             "type": "date",
-            "description": "Deadline for US federal civilian agencies to fix or mitigate it under CISA's binding operational directives."
+            "description": "Deadline for US federal civilian agencies to fix or mitigate it: under Binding Operational Directive 22-01 until June 2026 and BOD 26-04 since (a few entries follow emergency directives)."
           },
           {
             "name": "ransomware_use",
@@ -103,7 +103,7 @@
           {
             "name": "forensic_triage",
             "type": "string",
-            "description": "yes if CISA also requires agencies to check for compromise (forensic triage), otherwise no.",
+            "description": "yes if CISA also requires agencies to check for compromise (forensic triage), a requirement added by BOD 26-04; every entry added before 25 June 2026 is no.",
             "constraints": {
               "enum": [
                 "yes",
@@ -169,8 +169,8 @@
   "views": [
     {
       "name": "added-per-year",
-      "title": "CISA added 377 actively exploited flaws to its catalog in 2026, twice as many as in 2024",
-      "description": "Entries added to the Known Exploited Vulnerabilities catalog each year. 2021 and 2022 include the backlog of older flaws loaded when the catalog began (287 on its first day, 3 November 2021). 2026 is to 18 December.",
+      "title": "CISA added 377 actively exploited flaws to its catalog in 2026 (to 18 December), twice as many as in 2024",
+      "description": "Entries added to the Known Exploited Vulnerabilities catalog each year. 2021 and 2022 include older flaws added in bulk (about 290 at launch on 3 November 2021). 2026 is to 18 December.",
       "resources": [
         "added-per-year"
       ],
@@ -184,7 +184,7 @@
             "as": "n"
           },
           {
-            "calculate": "toNumber(datum.year) <= 2022 ? 'Includes start-up backlog' : 'New entries'",
+            "calculate": "toNumber(datum.year) <= 2022 ? 'Includes older flaws added in bulk' : 'New entries'",
             "as": "kind"
           }
         ],
@@ -211,7 +211,7 @@
             "title": null,
             "scale": {
               "domain": [
-                "Includes start-up backlog",
+                "Includes older flaws added in bulk",
                 "New entries"
               ],
               "range": [
