@@ -1,15 +1,15 @@
 {
-  "retrieved": "2026-12-23",
+  "retrieved": "2026-12-24",
   "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
-  "catalogVersion": "2026.12.22",
-  "dateReleased": "2026-12-22T17:44:22.387Z",
-  "count": 1863,
+  "catalogVersion": "2026.12.23",
+  "dateReleased": "2026-12-23T17:48:01.4745Z",
+  "count": 1867,
   "files": [
     {
       "name": "known_exploited_vulnerabilities.csv",
       "url": "https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv",
-      "bytes": 1224360,
-      "sha256": "6e239694c7933d1e9ed6cbdff75678b01a1422eccd21cf9e9555c0bb265ccbd3"
+      "bytes": 1229542,
+      "sha256": "281918204dbb1744c4a4d64240a64880f6555de2649aa2e78e882ac88aec7431"
     }
   ]
 }
