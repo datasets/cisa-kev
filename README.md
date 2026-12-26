@@ -24,6 +24,7 @@ Entries added per year and how many CISA marks as used in ransomware (6 rows, ou
 - **Listed when known to be exploited, not when discovered.** The date added is when CISA had evidence of exploitation, often months or years after the flaw was disclosed.
 - **`forensic_triage` starts in June 2026.** Every entry added before 25 June 2026 is "no" because the requirement did not exist yet.
 - **Ransomware flags change.** CISA updates `ransomware_use` as it learns more, so counts by year shift; recent entries have had less time to be flagged.
+- **Damaged characters in CISA's text.** Two descriptions (CVE-2021-41773 and CVE-2020-4428) have the replacement character � where CISA's own file lost a quotation mark; they are kept as published.
 
 ## Source and licence
 
