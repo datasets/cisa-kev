@@ -1,4 +1,4 @@
-CISA added about 380 software flaws to its list of vulnerabilities known to be exploited by attackers in 2026, twice as many as in 2024. Microsoft products account for about 1 in 5 of all entries. This is every entry in the Known Exploited Vulnerabilities (KEV) catalog of the US Cybersecurity and Infrastructure Security Agency since it began in November 2021, with vendor, product, date added, the deadline for federal agencies to fix it and whether it is known to have been used in ransomware.
+CISA added about 380 software flaws to its list of vulnerabilities known to be exploited by attackers in 2026 so far, twice as many as in 2024. Microsoft products account for about 1 in 5 of all entries. This is every entry in the Known Exploited Vulnerabilities (KEV) catalog of the US Cybersecurity and Infrastructure Security Agency since it began in November 2021, with vendor, product, date added, the deadline for federal agencies to fix it and whether it is known to have been used in ransomware.
 
 Updated daily from CISA's feed (see Upkeep).
 
@@ -27,7 +27,7 @@ Entries added per year and how many CISA marks as used in ransomware (6 rows, ou
 
 ## Source and licence
 
-Source: Cybersecurity and Infrastructure Security Agency, Known Exploited Vulnerabilities Catalog, https://www.cisa.gov/known-exploited-vulnerabilities-catalog (CSV feed https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv), catalog version 2026.12.18, retrieved 19 December 2026. `archive/` holds the CSV as downloaded and `sources.json` (URL, size, sha256, catalog version).
+Source: Cybersecurity and Infrastructure Security Agency, Known Exploited Vulnerabilities Catalog, https://www.cisa.gov/known-exploited-vulnerabilities-catalog (CSV feed https://www.cisa.gov/sites/default/files/csv/known_exploited_vulnerabilities.csv), refreshed daily; `archive/sources.json` gives the catalog version and the date retrieved. `archive/` holds the CSV as downloaded and `sources.json` (URL, size, sha256, catalog version).
 
 Licence: CC0 1.0. CISA distributes the KEV database under Creative Commons CC0 1.0 (https://github.com/cisagov/kev-data/blob/develop/LICENSE); linked third-party pages keep their own terms, and use does not imply endorsement by CISA or DHS. Please credit CISA.
 
