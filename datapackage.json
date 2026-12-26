@@ -1,7 +1,7 @@
 {
   "name": "cisa-kev",
   "title": "Known exploited vulnerabilities: every flaw CISA says attackers are using, since 2021",
-  "description": "CISA added 377 software flaws to its list of vulnerabilities known to be exploited by attackers in 2026 (to 18 December), twice as many as in 2024. Microsoft products account for about 1 in 5 of the 1,861 entries. Every entry in the US Cybersecurity and Infrastructure Security Agency's Known Exploited Vulnerabilities catalog since it began in November 2021, with vendor, product, date added, deadline for federal agencies and known ransomware use, updated daily.",
+  "description": "CISA added about 380 software flaws to its list of vulnerabilities known to be exploited by attackers in 2026, twice as many as in 2024. Microsoft products account for about 1 in 5 of all entries. Every entry in the US Cybersecurity and Infrastructure Security Agency's Known Exploited Vulnerabilities catalog since it began in November 2021, with vendor, product, date added, deadline for federal agencies and known ransomware use, updated daily.",
   "keywords": [
     "cisa kev",
     "known exploited vulnerabilities",
@@ -169,8 +169,8 @@
   "views": [
     {
       "name": "added-per-year",
-      "title": "CISA added 377 actively exploited flaws to its catalog in 2026 (to 18 December), twice as many as in 2024",
-      "description": "Entries added to the Known Exploited Vulnerabilities catalog each year. 2021 and 2022 include older flaws added in bulk (about 290 at launch on 3 November 2021). 2026 is to 18 December.",
+      "title": "CISA added about 380 actively exploited flaws to its catalog in 2026, twice as many as in 2024",
+      "description": "Entries added to the Known Exploited Vulnerabilities catalog each year. 2021 and 2022 include older flaws added in bulk (about 290 at launch on 3 November 2021). The latest year is the count so far.",
       "resources": [
         "added-per-year"
       ],

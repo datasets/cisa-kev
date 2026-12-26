@@ -1,19 +1,19 @@
-CISA added 377 software flaws to its list of vulnerabilities known to be exploited by attackers in 2026 (to 18 December), twice as many as in 2024. Microsoft products account for about 1 in 5 of the 1,861 entries. This is every entry in the Known Exploited Vulnerabilities (KEV) catalog of the US Cybersecurity and Infrastructure Security Agency since it began in November 2021, with vendor, product, date added, the deadline for federal agencies to fix it and whether it is known to have been used in ransomware.
+CISA added about 380 software flaws to its list of vulnerabilities known to be exploited by attackers in 2026, twice as many as in 2024. Microsoft products account for about 1 in 5 of all entries. This is every entry in the Known Exploited Vulnerabilities (KEV) catalog of the US Cybersecurity and Infrastructure Security Agency since it began in November 2021, with vendor, product, date added, the deadline for federal agencies to fix it and whether it is known to have been used in ransomware.
 
 Updated daily from CISA's feed (see Upkeep).
 
 ## What stands out
 
-- **More each year since 2024.** CISA added 186 entries in 2024, 245 in 2025 and 377 in 2026 (to 18 December). The higher counts for 2021 and 2022 include older flaws added in bulk: about 290 at launch and several large batches in 2022.
-- **A few vendors dominate.** Microsoft has 396 entries, then Cisco (106), Apple (98), Adobe (84) and Google (78).
-- **One in five has been used in ransomware.** CISA marks 366 entries as known to have been used in ransomware campaigns.
+- **More each year since 2024.** CISA added 186 entries in 2024, 245 in 2025 and about 380 in 2026 (to 23 December). The higher counts for 2021 and 2022 include older flaws added in bulk: about 290 at launch and several large batches in 2022.
+- **A few vendors dominate.** Microsoft has about 400 entries, then Cisco and Apple (about 100 each), Adobe and Google (about 80 each).
+- **One in five has been used in ransomware.** CISA marks about 370 entries as known to have been used in ransomware campaigns.
 - **Old flaws stay dangerous.** 156 entries have CVE numbers from before 2015, the oldest from 2002.
 
 ## Data
 
 ### data/known-exploited-vulnerabilities.csv
 
-One row per CVE (1,861 rows), newest first: `cve_id`, `vendor`, `product`, `name`, `date_added`, `due_date` (the deadline for US federal civilian agencies, under Binding Operational Directive 22-01 until June 2026 and BOD 26-04 since; a few entries follow emergency directives), `ransomware_use` (known or unknown), `forensic_triage` (yes if agencies must also check for compromise, a requirement added by BOD 26-04 in June 2026), `cwes` (weakness types, separated by semicolons), `description` and `notes` (links to advisories). CISA's `requiredAction` column is left out: it holds a handful of standard instructions (apply updates or mitigations, or stop using the product).
+One row per CVE (about 1,900 rows), newest first: `cve_id`, `vendor`, `product`, `name`, `date_added`, `due_date` (the deadline for US federal civilian agencies, under Binding Operational Directive 22-01 until June 2026 and BOD 26-04 since; a few entries follow emergency directives), `ransomware_use` (known or unknown), `forensic_triage` (yes if agencies must also check for compromise, a requirement added by BOD 26-04 in June 2026), `cwes` (weakness types, separated by semicolons), `description` and `notes` (links to advisories). CISA's `requiredAction` column is left out: it holds a handful of standard instructions (apply updates or mitigations, or stop using the product).
 
 ### data/added-per-year.csv
 
